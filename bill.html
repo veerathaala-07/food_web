@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food web - Bill</title>
+    <link rel="stylesheet" href="ai.css">
+</head>
+<body>
+    <header>
+        <h1><img src="https://cdn.pixabay.com/photo/2023/01/09/01/15/flash-7706360_640.png" alt="Flash logo" class="logo"> Flashman Food Service</h1>
+        <nav>
+            <ul>
+                <li><a href="ai.html">Home</a></li>
+                <li><a href="ai.html#about">About</a></li>
+                <li><a href="ai.html#contact">Contact</a></li>
+                <li><a href="cart.html" class="cart-icon">🛒</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="bill-section">
+            <h2>Your Order Bill</h2>
+            <ul id="bill-list"></ul>
+            <p>Total: RS<span id="bill-total">0.00</span></p>
+            <button onclick="window.location='ai.html'">Order More</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Copyright by Veera. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const bill = JSON.parse(localStorage.getItem('bill'));
+            if (bill) {
+                const billList = document.getElementById('bill-list');
+                const billTotal = document.getElementById('bill-total');
+                
+                billList.innerHTML = '';
+                bill.order.forEach(orderItem => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = `${orderItem.item} - RS${orderItem.price}`;
+                    billList.appendChild(listItem);
+                });
+                
+                billTotal.textContent = bill.total.toFixed(2);
+            }
+        });
+    </script>
+</body>
+</html>

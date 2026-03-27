@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food web - Cart</title>
+    <link rel="stylesheet" href="ai.css">
+</head>
+<body>
+    <header>
+        <h1><img src="https://cdn.pixabay.com/photo/2023/01/09/01/15/flash-7706360_640.png" alt="Flash logo" class="logo"> Flashman Food Service</h1>
+        <nav>
+            <ul>
+                <li><a href="ai.html">Home</a></li>
+                <li><a href="ai.html#about">About</a></li>
+                <li><a href="ai.html#contact">Contact</a></li>
+                <li><a href="cart.html" class="cart-icon">🛒</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="order-summary">
+            <h2>Your Order</h2>
+            <ul id="order-list"></ul>
+            <p>Total: RS<span id="total-price">0.00</span></p>
+            <button onclick="placeOrder()">Place Order</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Copyright by Veera. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let order = [];
+        let totalPrice = 0;
+
+        function updateOrderSummary() {
+            const orderList = document.getElementById('order-list');
+            const totalPriceElement = document.getElementById('total-price');
+            
+            orderList.innerHTML = '';
+            totalPrice = 0;
+            
+            order.forEach(orderItem => {
+                const listItem = document.createElement('li');
+                listItem.textContent = `${orderItem.item} - RS${orderItem.price}`;
+                orderList.appendChild(listItem);
+                totalPrice += orderItem.price;
+            });
+            
+            totalPriceElement.textContent = totalPrice.toFixed(2);
+        }
+
+        function placeOrder() {
+            if (order.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            localStorage.setItem('bill', JSON.stringify({order: order, total: totalPrice}));
+            localStorage.removeItem('order');
+            window.location = 'bill.html';
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            order = JSON.parse(localStorage.getItem('order')) || [];
+            updateOrderSummary();
+        });
+    </script>
+</body>
+</html>

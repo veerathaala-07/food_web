@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food web</title>
+    <link rel="stylesheet" href="ai.css">
+</head>
+<body>
+    <header>
+        <h1><img src="https://cdn.pixabay.com/photo/2023/01/09/01/15/flash-7706360_640.png" alt="Flash logo" class="logo"> Flashman Food Service</h1>
+        <nav>
+            <ul>
+                <li><button onclick="showCategory('fast-food')">Fast Food</button></li>
+                <li><button onclick="showCategory('south-indian')">South Indian</button></li>
+                <li><button onclick="showCategory('snacks')">Snacks</button></li>
+                <li><button onclick="showCategory('about')">About Us</button></li>
+                <li><button onclick="showCategory('contact')">Contact</button></li>
+                <li><a href="cart.html" class="cart-icon">🛒</a></li>
+            </ul>
+        </nav>    
+    </header>
+    <button class="login-btn" onclick="openLogin()">Login</button>
+
+    <div class="floating-box">
+        This Site By "VEERA"
+    </div>
+
+    <!-- 🟢 ENLARGED LOGIN FORM POPUP -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2>Welcome Back!</h2>
+            <p>Login to continue ordering delicious food</p>
+            <form id="loginForm">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+                <br><br>
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+                <br><br>
+                <button type="button" onclick="validateLogin()">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <!-- 🟢 FAST FOOD SECTION -->
+        <section id="fast-food">
+            <h2>Fast Food</h2>
+            <div class="menu-container">
+                <div class="menu-item">
+                    <h3>Pizza</h3>
+                    <img src="https://www.allrecipes.com/thmb/fFW1o307WSqFFYQ3-QXYVpnFj6E=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/48727-Mikes-homemade-pizza-DDMFS-beauty-4x3-BG-2974-a7a9842c14e34ca699f3b7d7143256cf.jpg" alt="Pizza" class="menu-image">
+                    <p>Delicious cheese pizza with fresh toppings.</p>
+                    <p>Price: RS499</p>
+                    <button onclick="addToOrder('Pizza', 499)">Order Now</button>
+                </div>
+                <div class="menu-item">
+                    <h3>Burger</h3>
+                    <img src="https://www.shutterstock.com/image-photo/classic-buger-on-black-background-600nw-1706501896.jpg" alt="Burger" class="menu-image">
+                    <p>Juicy chicken burger with lettuce and tomato.</p>
+                    <p>Price: RS150</p>
+                    <button onclick="addToOrder('Burger', 150)">Order Now</button>
+                </div>
+                <div class="menu-item">
+                    <h3>Pasta</h3>
+                    <img src="https://www.inspiredtaste.net/wp-content/uploads/2023/09/Easy-Pasta-Salad-Video.jpg" alt="Pasta" class="menu-image">
+                    <p>Classic spaghetti with marinara sauce.</p>
+                    <p>Price: RS125</p>
+                    <button onclick="addToOrder('Pasta', 125)">Order Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🟢 SOUTH INDIAN SECTION -->
+        <section id="south-indian">
+            <h2>South Indian</h2>
+            <div class="menu-container">
+                <div class="menu-item">
+                    <h3>Idli</h3>
+                    <img src="https://www.foodie-trail.com/wp-content/uploads/2020/06/251fdbc0-57f6-41c3-a976-5192391cf040.jpg" alt="Idli" class="menu-image">
+                    <p>Soft and fluffy steamed rice cakes.</p>
+                    <p>Price: RS40</p>
+                    <button onclick="addToOrder('Idli', 40)">Order Now</button>
+                </div>
+                <div class="menu-item">
+                    <h3>Dosa</h3>
+                    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2023/06/brown-rice-dosa-recipe.jpg" alt="Dosa" class="menu-image">
+                    <p>Crispy, golden thin pancake served with chutney.</p>
+                    <p>Price: RS60</p>
+                    <button onclick="addToOrder('Dosa', 60)">Order Now</button>
+                </div>
+                <div class="menu-item">
+                    <h3>Vada</h3>
+                    <img src="https://www.chefkunalkapur.com/wp-content/uploads/2024/09/sooji-vada-1300x731.jpg?v=1727003560" alt="Vada" class="menu-image">
+                    <p>Deep-fried lentil doughnut with chutney.</p>
+                    <p>Price: RS50</p>
+                    <button onclick="addToOrder('Vada', 50)">Order Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🟢 SNACKS SECTION -->
+        <section id="snacks">
+            <h2>Snacks</h2>
+            <div class="menu-container">
+                <div class="menu-item">
+                    <h3>Paniyaram</h3>
+                    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2016/04/paniyaram-recipe-1-500x500.jpg" alt="Paniyaram" class="menu-image">
+                    <p>Small, fluffy dumplings made with fermented batter.</p>
+                    <p>Price: RS45</p>
+                    <button onclick="addToOrder('Paniyaram', 45)">Order Now</button>
+                </div>
+                <div class="menu-item">
+                    <h3>Banana Bajji</h3>
+                    <img src="https://www.crunchykitchen.com/wp-content/uploads/2020/06/banana-bajji-re-Copy.jpg" alt="Banana Bajji" class="menu-image">
+                    <p>Crunchy deep-fried raw banana fritters.</p>
+                    <p>Price: RS50</p>
+                    <button onclick="addToOrder('Banana Bajji', 50)">Order Now</button>
+                </div>
+                <div class="menu-item">
+                    <h3>Bonda</h3>
+                    <img src="https://www.awesomecuisine.com/wp-content/uploads/2015/08/mangalore-bonda.jpg" alt="Bonda" class="menu-image">
+                    <p>Crispy deep-fried snack filled with potato masala.</p>
+                    <p>Price: RS40</p>
+                    <button onclick="addToOrder('Bonda', 40)">Order Now</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="order-summary">
+            <h2>Your Order</h2>
+            <ul id="order-list"></ul>
+            <p>Total: RS<span id="total-price">0.00</span></p>
+            <button onclick="placeOrder()">Place Order</button>
+        </section>
+
+        <section id="about">
+            <div class="about-container">
+        <h2 class="about-title">The Flashman Story: From Our Kitchen to Your Table</h2>
+
+        <div class="story-content">
+            <p class="story-text">
+                Food is more than just sustenance—it's a way to connect. At Flashman Food Service, we started with a simple goal: to bring fresh, locally-sourced ingredients and "home-cooked" quality to our community. Whether we are catering your special event or providing daily meal services, we treat every dish as if it's being served to our own family. We pride ourselves on our warm service, transparent sourcing, and the smiles we leave on our customers' faces.
+            </p>
+        </div>
+    </div>
+        </section>
+        <section id="contact">
+            <div class="contact-container">
+        <h2 class="contact-title">Get In Touch</h2>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div class="contact-details">
+                    <h3>Email</h3>
+                    <a href="mailto:chvj8121@gmail.com">chvj8121@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-details">
+                    <h3>Phone</h3>
+                    <a href="tel:8639350689">8639350689</a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📸</div>
+                <div class="contact-details">
+                    <h3>Instagram</h3>
+                    <a href="https://instagram.com/veerathaala" target="_blank">@veerathaala</a>
+                </div>
+            </div>
+        </div>
+    </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Copyright by Veera. All rights reserved.</p>
+    </footer>
+
+    <script src="ai.js"></script>
+</body>
+</html>
